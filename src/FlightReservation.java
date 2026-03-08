@@ -1,21 +1,33 @@
 /**
  * Concrete reservation for a flight booking.
- * Declared final — cannot be subclassed further.
+ * Declared final — cannot be subclassed further (Final Class concept).
+ * Extends the sealed abstract class Reservation.
  */
 public final class FlightReservation extends Reservation {
 
     private Flight flight;
-    private int    passengers;
+    private int passengers;
 
     public FlightReservation(Flight flight, String guestName, String contactInfo,
-                             int passengers, int confirmationNumber) {
+            int passengers, int confirmationNumber) {
         super(confirmationNumber, guestName, contactInfo);
-        this.flight     = flight;
+        this.flight = flight;
         this.passengers = passengers;
     }
 
-    public Flight getFlight() { return flight; }
+    // Getters — Encapsulation: private fields exposed via public getters
+    public Flight getFlight() {
+        return flight;
+    }
 
+    public int getPassengers() {
+        return passengers;
+    }
+
+    /**
+     * Prints booking confirmation after flight is booked.
+     * Polymorphism: overrides book() from Bookable via Reservation.
+     */
     @Override
     public void book() {
         System.out.println("  Flight booked successfully!");
@@ -23,10 +35,14 @@ public final class FlightReservation extends Reservation {
                 + " | " + flight.getOrigin() + " -> " + flight.getDestination());
         System.out.println("  Date       : " + flight.getDate());
         System.out.println("  Passengers : " + passengers);
-        System.out.printf( "  Total Price: Rp%.0f%n", flight.getPrice() * passengers);
+        System.out.printf("  Total Price: Rp%.0f%n", flight.getPrice() * passengers);
         System.out.println("  Confirmation Number: #" + confirmationNumber);
     }
 
+    /**
+     * Displays booking details.
+     * Called polymorphically via Bookable interface in viewAllBookings().
+     */
     @Override
     public void display() {
         System.out.println("  [FLIGHT BOOKING] Confirmation #" + confirmationNumber);
@@ -36,6 +52,6 @@ public final class FlightReservation extends Reservation {
                 + " | " + flight.getOrigin() + " -> " + flight.getDestination());
         System.out.println("  Date       : " + flight.getDate());
         System.out.println("  Passengers : " + passengers);
-        System.out.printf( "  Total Price: Rp%.0f%n", flight.getPrice() * passengers);
+        System.out.printf("  Total Price: Rp%.0f%n", flight.getPrice() * passengers);
     }
 }

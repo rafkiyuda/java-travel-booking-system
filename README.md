@@ -2,6 +2,8 @@
 ### Introduction to Programming for Business — COSC6047035
 **Group 3 | TWBA - LEC**
 
+> **v1.1** — Improved: correct seat restoration on cancellation, total hotel price calculation, search result sorting, and input validation.
+
 | Name | NIM |
 |------|-----|
 | Gabriella Rosefanny | 2802600754 |
@@ -148,6 +150,7 @@ classDiagram
         -passengers int
         +FlightReservation(Flight, String, String, int, int)
         +getFlight() Flight
+        +getPassengers() int
         +book() void
         +display() void
     }
@@ -160,6 +163,10 @@ classDiagram
         -guests int
         +HotelReservation(Hotel, String, String, String, String, int, int)
         +getHotel() Hotel
+        +getCheckIn() String
+        +getCheckOut() String
+        +getGuests() int
+        +calculateNights() long
         +book() void
         +display() void
     }
@@ -204,9 +211,11 @@ classDiagram
         +viewAllFlights() void
         +viewAllHotels() void
         +searchFlights(String, String, String, int) List~Flight~
-        +searchHotels(String) List~Hotel~
+        +searchHotels(String, int) List~Hotel~
         +cancelReservation(int) void
         +viewAllBookings() void
+        -readInt(String, int) int
+        -readNonEmptyString(String) String
     }
 
     class Main {
@@ -407,12 +416,15 @@ java -cp bin Main
 |---|--------|-------|-----------------|
 | 1 | View all flights | Menu: 1 | List of 7 flights |
 | 2 | View all hotels | Menu: 2 | List of 6 hotels |
-| 3 | Search flight (found) | Jakarta, Bali, 2025-06-01, 2 | GA-101 displayed |
+| 3 | Search flight (found) | Jakarta, Bali, 2025-06-01, 2 | GA-101 listed, sorted by price |
 | 4 | Search flight (not found) | Jakarta, Bali, 2025-01-01, 2 | "Tidak ada penerbangan" |
-| 5 | Book flight | Select flight, enter name & contact | Confirmation # generated |
-| 6 | Search hotel (found) | Bali, any dates, 2 | H001, H005 displayed |
-| 7 | Book hotel | Select hotel, enter name & contact | Confirmation # generated |
-| 8 | View bookings | Menu: 6 | All active reservations |
+| 5 | Book flight (2 pax), cancel | GA-101, 2 passengers → then cancel | Seats restored +2 (not +1) |
+| 6 | Search hotel (found) | Bali, any dates, 2 | H001 & H005 sorted by price |
+| 7 | Book hotel (2 nights) | Check-in 2025-06-01, check-out 2025-06-03 | Total = 2 × price/night shown |
+| 8 | View bookings | Menu: 6 | All active reservations with totals |
 | 9 | Cancel (valid) | Enter valid confirmation # | "Cancelled successfully" |
 | 10 | Cancel (invalid) | Enter wrong confirmation # | "No reservation found" |
 | 11 | Invalid menu input | Enter "abc" | "Invalid input" re-prompt |
+| 12 | Empty name input | Press Enter on name field | "Cannot be empty" re-prompt |
+| 13 | Passengers = 0 | Enter 0 for passengers | "Must be at least 1" re-prompt |
+| 14 | Negative passengers | Enter -1 | "Must be at least 1" re-prompt |
